@@ -37,11 +37,11 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  */
 @Mod("quickshulker")
 public class QuickShulkerNeoForgeMod {
-    public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register("quickshulker");
+    public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(net.minecraft.resources.Identifier.withDefaultNamespace("quickshulker"));
     public static final KeyMapping OPEN_KEY = new KeyMapping(
         "key.quickshulker.open",
         KeyConflictContext.IN_GAME,
-        InputConstants.Type.KEYSYM,
+        InputConstants.Type.KEYBOARD,
         75,
         CATEGORY);
 
