@@ -27,7 +27,7 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -37,12 +37,13 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  */
 @Mod("quickshulker")
 public class QuickShulkerNeoForgeMod {
+    public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register("quickshulker");
     public static final KeyMapping OPEN_KEY = new KeyMapping(
         "key.quickshulker.open",
         KeyConflictContext.IN_GAME,
-        InputConstants.Type.KEYBOARD,
+        InputConstants.Type.KEYSYM,
         75,
-        "key.categories.quickshulker");
+        CATEGORY);
 
     public QuickShulkerNeoForgeMod(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::registerPayloads);
@@ -64,7 +65,7 @@ public class QuickShulkerNeoForgeMod {
     }
 
     private void onClientTick(PlayerTickEvent.Post event) {
-        if (!(event.entity instanceof net.minecraft.world.entity.player.Player player)) {
+        if (!(event.getEntity() instanceof net.minecraft.world.entity.player.Player player)) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -79,7 +80,7 @@ public class QuickShulkerNeoForgeMod {
                 slot = mc.player.getInventory().getSelectedSlot();
             }
             if (isOpenable(mc.player.getInventory().getItem(slot))) {
-                PacketDistributor.sendToServer(new OpenShulkerPayload(slot));
+                ClientPacketDistributor.sendToServer(new OpenShulkerPayload(slot));
             }
         }
     }
